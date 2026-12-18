@@ -1,0 +1,52 @@
+@baseUrl = http://localhost:8081/api
+
+### 1. ดูรายการกาแฟทั้งหมด (200 OK)
+GET {{baseUrl}}/coffees
+
+### 2. ดูข้อมูลกาแฟรายตัว (200 OK)
+GET {{baseUrl}}/coffees/1
+
+### 3. ดูข้อมูลกาแฟที่ไม่มีอยู่จริง (404 Not Found)
+GET {{baseUrl}}/coffees/999
+
+### 4. เพิ่มเมนูกาแฟใหม่ (201 Created)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Matcha Espresso Fusion",
+  "price": 85,
+  "type": "iced",
+  "description": "มัทฉะเกรดพรีเมียมผสมช็อตเอสเพรสโซ"
+}
+
+### 5. เพิ่มเมนูกาแฟแต่ข้อมูลไม่ครบ (400 Bad Request)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Incomplete Menu"
+}
+
+### 6. แก้ไขข้อมูลกาแฟ (200 OK)
+PATCH {{baseUrl}}/coffees/1
+Content-Type: application/json
+
+{
+  "price": 60,
+  "available": false
+}
+
+### 7. แก้ไขข้อมูลกาแฟที่ไม่มีอยู่จริง (404 Not Found)
+PATCH {{baseUrl}}/coffees/999
+Content-Type: application/json
+
+{
+  "price": 100
+}
+
+### 8. ลบเมนูกาแฟ (204 No Content)
+DELETE {{baseUrl}}/coffees/2
+
+### 9. ลบเมนูกาแฟที่ไม่มีอยู่จริง (404 Not Found)
+DELETE {{baseUrl}}/coffees/999
