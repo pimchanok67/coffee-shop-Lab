@@ -9,3 +9,7 @@
 
 
 how to start : npm install & npm run start
+
+## Server (Chapter 4 - Hono API)
+cd server
+npm run dev
