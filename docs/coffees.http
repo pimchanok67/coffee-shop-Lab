@@ -1,52 +1,43 @@
+### ทดสอบ Coffee Shop API ด้วย VS Code REST Client
 @baseUrl = http://localhost:8081/api
 
-### 1. ดูรายการกาแฟทั้งหมด (200 OK)
+### 1. อ่านเมนูทั้งหมด
 GET {{baseUrl}}/coffees
 
-### 2. ดูข้อมูลกาแฟรายตัว (200 OK)
+### กรองเฉพาะเมนูประเภท iced
+GET {{baseUrl}}/coffees?type=iced
+
+### 2. อ่านเมนู id 1
 GET {{baseUrl}}/coffees/1
 
-### 3. ดูข้อมูลกาแฟที่ไม่มีอยู่จริง (404 Not Found)
-GET {{baseUrl}}/coffees/999
-
-### 4. เพิ่มเมนูกาแฟใหม่ (201 Created)
+### 3. สร้างเมนูใหม่ (201 Created)
 POST {{baseUrl}}/coffees
 Content-Type: application/json
 
 {
-  "name": "Matcha Espresso Fusion",
-  "price": 85,
-  "type": "iced",
-  "description": "มัทฉะเกรดพรีเมียมผสมช็อตเอสเพรสโซ"
+  "name": "Iced Matcha",
+  "price": 75,
+  "type": "iced"
 }
 
-### 5. เพิ่มเมนูกาแฟแต่ข้อมูลไม่ครบ (400 Bad Request)
-POST {{baseUrl}}/coffees
+### 4. แก้ไขบางฟิลด์และเปลี่ยน available เป็น false (200 OK)
+PATCH {{baseUrl}}/coffees/2
 Content-Type: application/json
 
 {
-  "name": "Incomplete Menu"
-}
-
-### 6. แก้ไขข้อมูลกาแฟ (200 OK)
-PATCH {{baseUrl}}/coffees/1
-Content-Type: application/json
-
-{
-  "price": 60,
   "available": false
 }
 
-### 7. แก้ไขข้อมูลกาแฟที่ไม่มีอยู่จริง (404 Not Found)
-PATCH {{baseUrl}}/coffees/999
+### 5. ลบเมนู (204 No Content)
+DELETE {{baseUrl}}/coffees/3
+
+### Error case 1: ข้อมูลไม่ครบ (400 Bad Request)
+POST {{baseUrl}}/coffees
 Content-Type: application/json
 
 {
-  "price": 100
+  "name": "Incomplete Coffee"
 }
 
-### 8. ลบเมนูกาแฟ (204 No Content)
-DELETE {{baseUrl}}/coffees/2
-
-### 9. ลบเมนูกาแฟที่ไม่มีอยู่จริง (404 Not Found)
-DELETE {{baseUrl}}/coffees/999
+### Error case 2: ไม่พบเมนู (404 Not Found)
+GET {{baseUrl}}/coffees/999
